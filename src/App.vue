@@ -60,7 +60,7 @@ const ready = computed(() => fields.value.every((s) => s.trim().length));
   background: repeating-linear-gradient(45deg, #ede0cb 0 15px, #e6d6c3 15px 16px);
   border: 1px solid #aa9383;
   overflow-wrap: anywhere;
-  transition: transform 0.35s;
+  box-shadow: inset 3px 0 7px #89694b20;
 }
 .fold:nth-child(2) {
   background-color: #e4cfbb;
@@ -68,19 +68,24 @@ const ready = computed(() => fields.value.every((s) => s.trim().length));
 .fold.open {
   background: #ffefcf;
   transform-origin: left center;
-  animation: unfold-paper 540ms ease-out both;
+  animation: unfold-paper 480ms ease-out;
   background-image:
     linear-gradient(110deg, #ab885c2a 0, transparent 12%),
     repeating-linear-gradient(32deg, transparent 0 34px, #b7986d22 35px 36px);
 }
 @keyframes unfold-paper {
   from {
-    transform: perspective(760px) rotateY(-78deg);
+    transform: rotateY(68deg);
     filter: brightness(0.76);
   }
   to {
-    transform: perspective(760px) rotateY(0);
+    transform: none;
     filter: brightness(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fold.open {
+    animation: none;
   }
 }
 .fold strong {
