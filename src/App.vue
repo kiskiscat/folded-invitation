@@ -1,0 +1,79 @@
+<script setup lang="ts">
+import { ref, computed } from 'vue';
+import { packFolds, readFolds, prompts, sample } from './invitation';
+const received = readFolds(location.hash);
+const fields = ref(received ?? [...sample]);
+const opened = ref(0);
+const invalid = Boolean(location.hash && !received);
+const url = computed(
+  () => location.origin + location.pathname + '#' + packFolds(fields.value),
+);
+const ready = computed(() => fields.value.every((s) => s.trim().length));
+</script>
+<template>
+  <main>
+    <header>
+      <small>Paper studio</small>
+      <h1>Folded Invitation</h1>
+      <p>Three folds, one afternoon together.</p>
+    </header>
+    <p v-if="invalid" role="alert">This invitation is incomplete. Make a fresh one below.</p>
+    <section class="paper">
+      <div
+        class="fold"
+        v-for="(label, i) in prompts"
+        :key="label"
+        :class="{ open: i < opened }"
+      >
+        <small>{{ label }}</small>
+        <strong>{{ opened > i ? fields[i] : 'Sealed' }}</strong>
+      </div>
+    </section>
+    <div class="row">
+      <button @click="opened = opened === 3 ? 0 : opened + 1">
+        {{ opened === 3 ? 'Fold again' : 'Unfold next panel' }}
+      </button>
+      <output>{{ opened }} of 3 open</output>
+    </div>
+    <section v-if="!received" class="panel">
+      <h2>Write your invitation</h2>
+      <label v-for="(name, i) in prompts" :key="name">
+        {{ name }}
+        <input v-model="fields[i]" maxlength="100" />
+      </label>
+      <a v-if="ready" :href="url" target="_blank" rel="noreferrer">
+        Open shareable invitation
+      </a>
+    </section>
+  </main>
+</template>
+<style scoped>
+.paper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 18px 0;
+  perspective: 800px;
+}
+.fold {
+  min-height: 180px;
+  padding: clamp(8px, 2vw, 24px);
+  background: repeating-linear-gradient(45deg, #ede0cb 0 15px, #e6d6c3 15px 16px);
+  border: 1px solid #aa9383;
+  overflow-wrap: anywhere;
+  transition: transform 0.35s;
+}
+.fold:nth-child(2) {
+  background-color: #e4cfbb;
+}
+.fold.open {
+  background: #ffefcf;
+  transform: rotateY(-6deg);
+}
+.fold strong {
+  display: block;
+  font:
+    clamp(1.15rem, 4vw, 2.4rem) Georgia,
+    serif;
+  margin-top: 30px;
+}
+</style>
