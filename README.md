@@ -2,6 +2,8 @@
 
 Three folds, one afternoon together.
 
+[Open the live demo](https://kiskiscat.github.io/folded-invitation/)
+
 ![Folded Invitation running in Chromium](docs/preview.png)
 
 ## Fold and deliver
