@@ -67,7 +67,21 @@ const ready = computed(() => fields.value.every((s) => s.trim().length));
 }
 .fold.open {
   background: #ffefcf;
-  transform: rotateY(-6deg);
+  transform-origin: left center;
+  animation: unfold-paper 540ms ease-out both;
+  background-image:
+    linear-gradient(110deg, #ab885c2a 0, transparent 12%),
+    repeating-linear-gradient(32deg, transparent 0 34px, #b7986d22 35px 36px);
+}
+@keyframes unfold-paper {
+  from {
+    transform: perspective(760px) rotateY(-78deg);
+    filter: brightness(0.76);
+  }
+  to {
+    transform: perspective(760px) rotateY(0);
+    filter: brightness(1);
+  }
 }
 .fold strong {
   display: block;
