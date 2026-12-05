@@ -1,10 +1,18 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted, onBeforeUnmount } from 'vue';
 import { packFolds, readFolds, prompts, sample } from './invitation';
-const received = readFolds(location.hash);
-const fields = ref(received ?? [...sample]);
+const received = ref(readFolds(location.hash));
+const fields = ref(received.value ?? [...sample]);
 const opened = ref(0);
-const invalid = Boolean(location.hash && !received);
+const invalid = ref(Boolean(location.hash && !received.value));
+function openSharedCard() {
+  received.value = readFolds(location.hash);
+  fields.value = received.value ?? [...sample];
+  invalid.value = Boolean(location.hash && !received.value);
+  opened.value = 0;
+}
+onMounted(() => window.addEventListener('hashchange', openSharedCard));
+onBeforeUnmount(() => window.removeEventListener('hashchange', openSharedCard));
 const url = computed(
   () => location.origin + location.pathname + '#' + packFolds(fields.value),
 );

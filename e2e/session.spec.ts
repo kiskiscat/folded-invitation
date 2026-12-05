@@ -6,7 +6,7 @@ test('Unfold the delivered invitation with Enter', async ({ page }) => {
   ).toBeVisible();
   await page.getByLabel('Where', { exact: true }).fill('Glasshouse');
   await page.goto((await page.getByText('Open shareable invitation').getAttribute('href'))!);
-  await page.reload();
+
   await expect(page.getByRole('heading', { name: 'Write your invitation' })).toHaveCount(0);
   for (let i = 0; i < 3; i++) await page.getByText('Unfold next panel').press('Enter');
   await expect(page.getByText('Glasshouse')).toBeVisible();
